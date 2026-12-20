@@ -83,7 +83,7 @@ export const ShopkeeperPortal: React.FC = () => {
     const file = e.target.files?.[0];
     if (!file) return;
     const reader = new FileReader();
-    reader.onload = () => setPhotoPreview(String(reader.result || ''));
+    reader.onload = () => setPhotoPreviews((prev) => [...prev, String(reader.result || '')]);
     reader.readAsDataURL(file);
   };
 
@@ -96,7 +96,7 @@ export const ShopkeeperPortal: React.FC = () => {
     e.preventDefault();
     if (!newName.trim() || !newLocality) return;
     const tempId = `shop-${Date.now()}`;
-    if (photoPreview) saveParkingPhoto(tempId, photoPreview);
+    if (photoPreviews.length > 0) saveParkingPhoto(tempId, photoPreviews[0]);
     addZone({
       name: newName.trim(),
       locality: newLocality,
@@ -119,7 +119,7 @@ export const ShopkeeperPortal: React.FC = () => {
     setNewCapacity('');
     setNewHours('');
     setNewVisitorPrice('');
-    setPhotoPreview('');
+    setPhotoPreviews([]);
     setTab('browse');
     flash('Parking place submitted! Sent to Municipal Admin Portal for verification.');
   };

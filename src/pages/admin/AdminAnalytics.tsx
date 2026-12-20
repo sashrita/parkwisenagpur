@@ -186,7 +186,7 @@ export const AdminAnalytics: React.FC = () => {
             {reports.map((r) => (
               <tr key={r.id} className="hover:bg-neutral-50">
                 <td className="p-3.5 font-semibold text-black">{r.zone_name}</td>
-                <td className="p-3.5 text-neutral-600">{r.submitted_by || 'Citizen User'}</td>
+                <td className="p-3.5 text-neutral-600">{'Citizen User'}</td>
                 <td className="p-3.5 text-neutral-700">{r.is_full ? 'Full' : `${r.reported_available_spaces} spaces`}</td>
                 <td className="p-3.5 text-neutral-500">{formatTimeAgo(r.submitted_at)}</td>
                 <td className="p-3.5">
