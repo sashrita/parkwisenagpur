@@ -1,72 +1,71 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, Store, ShieldCheck, ArrowRight } from 'lucide-react';
+import { MapPin, User, Store, ShieldCheck, ArrowRight } from 'lucide-react';
 
-export const LandingPage: React.FC = () => {
-  return (
-    <div className="min-h-screen bg-[#F5F7FA] flex flex-col">
-      <header className="bg-white border-b border-slate-200 px-4 sm:px-8 h-16 flex items-center justify-between">
-        <div className="flex items-center gap-2 font-bold text-[#0F1B2D]">
-          <div className="w-8 h-8 rounded-lg bg-[#1E6BFF] text-white flex items-center justify-center">
-            <MapPin className="w-4 h-4" />
-          </div>
-          <span>ParkWise Nagpur</span>
+const PORTALS = [
+  {
+    to: '/auth/citizen',
+    title: 'Citizen App',
+    desc: 'View available spaces, timings, pricing, distance from current location, and send booking inquiries or confirmations.',
+    icon: User,
+  },
+  {
+    to: '/auth/shopkeeper',
+    title: 'Shopkeeper Portal',
+    desc: 'Manage unused shop parking spaces, flexible pricing tiers, and submit single or mass bookings.',
+    icon: Store,
+  },
+  {
+    to: '/auth/admin',
+    title: 'Municipal Admin Portal',
+    desc: 'Monitor Nagpur demand, revenue, booking confirmations, verification requests, and city map zones.',
+    icon: ShieldCheck,
+  },
+];
+
+export const LandingPage: React.FC = () => (
+  <div className="min-h-screen bg-neutral-100 flex flex-col">
+    <header className="bg-black text-white px-4 sm:px-8 h-16 flex items-center justify-between border-b border-orange-500">
+      <div className="flex items-center gap-2.5 font-bold">
+        <div className="w-8 h-8 rounded-lg bg-orange-500 text-white flex items-center justify-center">
+          <MapPin className="w-4 h-4" />
         </div>
-        <div className="text-xs text-slate-500 hidden sm:block">Select your portal to Login or Sign Up</div>
-      </header>
+        <span>ParkWise Nagpur</span>
+      </div>
+      <span className="text-xs text-orange-400 font-medium hidden sm:inline">Smart Urban Parking Platform</span>
+    </header>
 
-      <main className="flex-1 flex flex-col items-center justify-center px-4 py-12 max-w-6xl mx-auto w-full">
-        <div className="text-center max-w-2xl mb-10 space-y-3">
-          <div className="inline-flex items-center gap-2 bg-blue-50 text-[#1E6BFF] px-3 py-1 rounded-full text-xs font-semibold">
-            <MapPin className="w-3.5 h-3.5" /> Smart Urban Parking Platform
-          </div>
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-[#0F1B2D] tracking-tight">ParkWise Nagpur</h1>
-          <p className="text-sm sm:text-base text-slate-600">
-            Separate, dedicated portals for Citizens, Shopkeepers, and Municipal Administrators.
-          </p>
-        </div>
+    <main className="flex-1 flex flex-col items-center justify-center px-4 py-12">
+      <div className="text-center max-w-2xl mb-10 space-y-2">
+        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-orange-600 bg-orange-50 border border-orange-200 px-3 py-1 rounded-full">
+          <MapPin className="w-3.5 h-3.5" /> Smart Urban Parking Platform
+        </span>
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-black tracking-tight">ParkWise Nagpur</h1>
+        <p className="text-sm text-neutral-600">
+          Separate, dedicated portals for Citizens, Shopkeepers, and Municipal Administrators.
+        </p>
+      </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 w-full">
-          <Link to="/auth/citizen" className="group bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-md hover:border-[#1E6BFF] transition flex flex-col">
-            <div className="w-11 h-11 rounded-xl bg-blue-50 text-[#1E6BFF] flex items-center justify-center mb-4">
-              <MapPin className="w-5 h-5" />
+      <div className="grid md:grid-cols-3 gap-5 w-full max-w-5xl">
+        {PORTALS.map(({ to, title, desc, icon: Icon }) => (
+          <Link
+            key={to}
+            to={to}
+            className="bg-white border border-neutral-200 hover:border-orange-500 rounded-2xl p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between group"
+          >
+            <div className="space-y-3">
+              <div className="w-11 h-11 rounded-xl bg-orange-50 border border-orange-200 text-orange-600 flex items-center justify-center">
+                <Icon className="w-5 h-5" />
+              </div>
+              <h2 className="text-base font-bold text-black">{title}</h2>
+              <p className="text-xs text-neutral-600 leading-relaxed">{desc}</p>
             </div>
-            <h2 className="text-lg font-bold text-[#0F1B2D]">Citizen App</h2>
-            <p className="text-xs text-slate-500 mt-2 flex-1">
-              View available spaces, timings, pricing, distance from current location, and send booking inquiries or confirmations.
-            </p>
-            <div className="mt-5 text-xs font-semibold text-[#1E6BFF] flex items-center gap-1 group-hover:gap-2 transition-all">
+            <div className="mt-6 pt-3 border-t border-neutral-100 text-xs font-semibold text-orange-600 flex items-center gap-1.5 group-hover:translate-x-0.5 transition">
               Login / Sign Up <ArrowRight className="w-3.5 h-3.5" />
             </div>
           </Link>
-
-          <Link to="/auth/shopkeeper" className="group bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-md hover:border-emerald-500 transition flex flex-col">
-            <div className="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4">
-              <Store className="w-5 h-5" />
-            </div>
-            <h2 className="text-lg font-bold text-[#0F1B2D]">Shopkeeper Portal</h2>
-            <p className="text-xs text-slate-500 mt-2 flex-1">
-              Manage unused shop parking spaces, flexible pricing tiers, and submit mass/bulk bookings for events or staff.
-            </p>
-            <div className="mt-5 text-xs font-semibold text-emerald-700 flex items-center gap-1 group-hover:gap-2 transition-all">
-              Login / Sign Up <ArrowRight className="w-3.5 h-3.5" />
-            </div>
-          </Link>
-
-          <Link to="/auth/admin" className="group bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-md hover:border-[#0F1B2D] transition flex flex-col">
-            <div className="w-11 h-11 rounded-xl bg-slate-100 text-[#0F1B2D] flex items-center justify-center mb-4">
-              <ShieldCheck className="w-5 h-5" />
-            </div>
-            <h2 className="text-lg font-bold text-[#0F1B2D]">Municipal Admin Portal</h2>
-            <p className="text-xs text-slate-500 mt-2 flex-1">
-              Monitor Nagpur demand, booking confirmations, holds, cancellations, historical trends, and city map zones.
-            </p>
-            <div className="mt-5 text-xs font-semibold text-[#0F1B2D] flex items-center gap-1 group-hover:gap-2 transition-all">
-              Login / Sign Up <ArrowRight className="w-3.5 h-3.5" />
-            </div>
-          </Link>
-        </div>
-      </main>
-    </div>
-  );
-};
+        ))}
+      </div>
+    </main>
+  </div>
+);
