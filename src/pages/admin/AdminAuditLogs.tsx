@@ -34,22 +34,22 @@ export const AdminAuditLogs: React.FC = () => (
     </div>
 
     <div className="bg-white border border-neutral-200 rounded-xl shadow-sm overflow-x-auto">
-      <table className="w-full text-left text-xs">
+      <table className="w-full min-w-[640px] text-left text-xs">
         <thead className="bg-neutral-50 border-b border-neutral-200 text-neutral-500 font-semibold">
           <tr>
-            <th className="p-3.5">Time</th>
-            <th className="p-3.5">Actor</th>
-            <th className="p-3.5">Action</th>
-            <th className="p-3.5">Entity</th>
+            <th className="p-2.5 sm:p-3.5">Time</th>
+            <th className="p-2.5 sm:p-3.5">Actor</th>
+            <th className="p-2.5 sm:p-3.5">Action</th>
+            <th className="p-2.5 sm:p-3.5">Entity</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-neutral-100">
           {AUDIT_LOGS.map((log, i) => (
             <tr key={i} className="hover:bg-neutral-50">
-              <td className="p-3.5 text-neutral-500 whitespace-nowrap">{log.time}</td>
-              <td className="p-3.5 font-semibold text-black whitespace-nowrap">{log.actor}</td>
-              <td className="p-3.5 text-neutral-700">{log.action}</td>
-              <td className="p-3.5 font-mono text-[11px] text-orange-600 whitespace-nowrap">{log.entity}</td>
+              <td className="p-2.5 sm:p-3.5 text-neutral-500 whitespace-nowrap">{log.time}</td>
+              <td className="p-2.5 sm:p-3.5 font-semibold text-black whitespace-nowrap">{log.actor}</td>
+              <td className="p-2.5 sm:p-3.5 text-neutral-700">{log.action}</td>
+              <td className="p-2.5 sm:p-3.5 font-mono text-[11px] text-orange-600 whitespace-nowrap">{log.entity}</td>
             </tr>
           ))}
         </tbody>

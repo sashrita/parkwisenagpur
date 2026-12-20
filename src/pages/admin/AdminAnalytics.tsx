@@ -96,30 +96,30 @@ export const AdminAnalytics: React.FC = () => {
 
       {/* Complete Revenue Breakdown Table */}
       <div className="bg-white rounded-xl border border-neutral-200 shadow-sm overflow-x-auto">
-        <div className="p-4 border-b border-neutral-200 flex items-center justify-between">
+        <div className="p-3 sm:p-4 border-b border-neutral-200 flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-sm font-bold text-black">Complete Zone-wise Revenue Breakdown</h2>
           <span className="text-xs font-semibold text-orange-600">Total: ₹{grandTotal.toLocaleString('en-IN')}</span>
         </div>
-        <table className="w-full text-left text-xs">
+        <table className="w-full min-w-[640px] text-left text-xs">
           <thead className="bg-neutral-50 border-b border-neutral-200 text-neutral-500 font-semibold">
             <tr>
-              <th className="p-3.5">Parking Location</th>
-              <th className="p-3.5">Locality</th>
-              <th className="p-3.5 text-right">Single Bookings</th>
-              <th className="p-3.5 text-right">Mass Bookings</th>
-              <th className="p-3.5 text-right">Monthly Passes</th>
-              <th className="p-3.5 text-right">Total Revenue</th>
+              <th className="p-2.5 sm:p-3.5">Parking Location</th>
+              <th className="p-2.5 sm:p-3.5">Locality</th>
+              <th className="p-2.5 sm:p-3.5 text-right">Single Bookings</th>
+              <th className="p-2.5 sm:p-3.5 text-right">Mass Bookings</th>
+              <th className="p-2.5 sm:p-3.5 text-right">Monthly Passes</th>
+              <th className="p-2.5 sm:p-3.5 text-right">Total Revenue</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-neutral-100">
             {revenueBreakdown.map(({ zone, singleRev, massRev, monthlyRev, total }) => (
               <tr key={zone.id} className="hover:bg-neutral-50">
-                <td className="p-3.5 font-semibold text-black">{zone.name}</td>
-                <td className="p-3.5 text-neutral-600">{zone.locality}</td>
-                <td className="p-3.5 text-right">₹{singleRev.toLocaleString('en-IN')}</td>
-                <td className="p-3.5 text-right">₹{massRev.toLocaleString('en-IN')}</td>
-                <td className="p-3.5 text-right">₹{monthlyRev.toLocaleString('en-IN')}</td>
-                <td className="p-3.5 text-right font-bold text-orange-600">₹{total.toLocaleString('en-IN')}</td>
+                <td className="p-2.5 sm:p-3.5 font-semibold text-black">{zone.name}</td>
+                <td className="p-2.5 sm:p-3.5 text-neutral-600">{zone.locality}</td>
+                <td className="p-2.5 sm:p-3.5 text-right">₹{singleRev.toLocaleString('en-IN')}</td>
+                <td className="p-2.5 sm:p-3.5 text-right">₹{massRev.toLocaleString('en-IN')}</td>
+                <td className="p-2.5 sm:p-3.5 text-right">₹{monthlyRev.toLocaleString('en-IN')}</td>
+                <td className="p-2.5 sm:p-3.5 text-right font-bold text-orange-600">₹{total.toLocaleString('en-IN')}</td>
               </tr>
             ))}
           </tbody>
@@ -168,28 +168,28 @@ export const AdminAnalytics: React.FC = () => {
 
       {/* Report Results — NO Actions column */}
       <div className="bg-white rounded-xl border border-neutral-200 shadow-sm overflow-x-auto">
-        <div className="p-4 border-b border-neutral-200 flex items-center justify-between">
+        <div className="p-3 sm:p-4 border-b border-neutral-200 flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-sm font-bold text-black">Report Results</h2>
           <span className="text-xs font-semibold text-neutral-600">{reports.length} Total Reports</span>
         </div>
-        <table className="w-full text-left text-xs">
+        <table className="w-full min-w-[640px] text-left text-xs">
           <thead className="bg-neutral-50 border-b border-neutral-200 text-neutral-500 font-semibold">
             <tr>
-              <th className="p-3.5">Location</th>
-              <th className="p-3.5">Submitted By</th>
-              <th className="p-3.5">Availability</th>
-              <th className="p-3.5">Time</th>
-              <th className="p-3.5">Status</th>
+              <th className="p-2.5 sm:p-3.5">Location</th>
+              <th className="p-2.5 sm:p-3.5">Submitted By</th>
+              <th className="p-2.5 sm:p-3.5">Availability</th>
+              <th className="p-2.5 sm:p-3.5">Time</th>
+              <th className="p-2.5 sm:p-3.5">Status</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-neutral-100">
             {reports.map((r) => (
               <tr key={r.id} className="hover:bg-neutral-50">
-                <td className="p-3.5 font-semibold text-black">{r.zone_name}</td>
-                <td className="p-3.5 text-neutral-600">{'Citizen User'}</td>
-                <td className="p-3.5 text-neutral-700">{r.is_full ? 'Full' : `${r.reported_available_spaces} spaces`}</td>
-                <td className="p-3.5 text-neutral-500">{formatTimeAgo(r.submitted_at)}</td>
-                <td className="p-3.5">
+                <td className="p-2.5 sm:p-3.5 font-semibold text-black">{r.zone_name}</td>
+                <td className="p-2.5 sm:p-3.5 text-neutral-600">{'Citizen User'}</td>
+                <td className="p-2.5 sm:p-3.5 text-neutral-700">{r.is_full ? 'Full' : `${r.reported_available_spaces} spaces`}</td>
+                <td className="p-2.5 sm:p-3.5 text-neutral-500">{formatTimeAgo(r.submitted_at)}</td>
+                <td className="p-2.5 sm:p-3.5">
                   <span className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${r.status === 'approved' ? 'bg-orange-50 text-orange-700' : 'bg-neutral-100 text-neutral-700'}`}>{r.status}</span>
                 </td>
               </tr>

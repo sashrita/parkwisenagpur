@@ -28,7 +28,7 @@ export const AdminZones: React.FC = () => {
       </div>
 
       {reviewZone && (
-        <div className="bg-white border-2 border-orange-500 rounded-2xl p-5 shadow-sm grid md:grid-cols-12 gap-5 text-xs">
+        <div className="bg-white border-2 border-orange-500 rounded-2xl p-5 shadow-sm grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5 text-xs">
           <div className="md:col-span-4 rounded-xl overflow-hidden bg-neutral-200 h-44 md:h-auto">
             <img src={getParkingPhoto(reviewZone.id, 0)} alt={reviewZone.name} className="w-full h-full object-cover" />
           </div>
@@ -84,16 +84,16 @@ export const AdminZones: React.FC = () => {
       )}
 
       <div className="bg-white border border-neutral-200 rounded-xl shadow-sm overflow-x-auto">
-        <table className="w-full text-left text-xs">
+        <table className="w-full min-w-[640px] text-left text-xs">
           <thead className="bg-neutral-50 border-b border-neutral-200 text-neutral-500 font-semibold">
             <tr>
-              <th className="p-3.5">Zone Name</th>
-              <th className="p-3.5">Source</th>
-              <th className="p-3.5">Ward</th>
-              <th className="p-3.5">Capacity</th>
-              <th className="p-3.5">Visitor Rate</th>
-              <th className="p-3.5">Status</th>
-              <th className="p-3.5 text-right">Action</th>
+              <th className="p-2.5 sm:p-3.5">Zone Name</th>
+              <th className="p-2.5 sm:p-3.5">Source</th>
+              <th className="p-2.5 sm:p-3.5">Ward</th>
+              <th className="p-2.5 sm:p-3.5">Capacity</th>
+              <th className="p-2.5 sm:p-3.5">Visitor Rate</th>
+              <th className="p-2.5 sm:p-3.5">Status</th>
+              <th className="p-2.5 sm:p-3.5 text-right">Action</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-neutral-100">
@@ -101,13 +101,13 @@ export const AdminZones: React.FC = () => {
               const status = approvedIds.includes(z.id) ? 'verified' : z.legal_status;
               return (
                 <tr key={z.id} onClick={() => setReviewZone(z)} className="hover:bg-neutral-50 cursor-pointer">
-                  <td className="p-3.5 font-semibold text-black">{z.name}</td>
-                  <td className="p-3.5">{z.source_type === 'private_shop' ? 'Private Shop' : 'Govt. NMC'}</td>
-                  <td className="p-3.5">{z.locality} ({z.ward})</td>
-                  <td className="p-3.5">{z.available_spaces}/{z.capacity}</td>
-                  <td className="p-3.5 font-semibold">₹{z.pricing.visitor}/hr</td>
-                  <td className="p-3.5"><span className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${status === 'verified' ? 'bg-orange-50 text-orange-700' : 'bg-neutral-100 text-neutral-700'}`}>{status}</span></td>
-                  <td className="p-3.5 text-right"><button onClick={(e) => { e.stopPropagation(); deleteZone(z.id); }} className="p-1.5 text-neutral-600 hover:bg-neutral-100 rounded-lg"><Trash2 className="w-4 h-4" /></button></td>
+                  <td className="p-2.5 sm:p-3.5 font-semibold text-black">{z.name}</td>
+                  <td className="p-2.5 sm:p-3.5">{z.source_type === 'private_shop' ? 'Private Shop' : 'Govt. NMC'}</td>
+                  <td className="p-2.5 sm:p-3.5">{z.locality} ({z.ward})</td>
+                  <td className="p-2.5 sm:p-3.5">{z.available_spaces}/{z.capacity}</td>
+                  <td className="p-2.5 sm:p-3.5 font-semibold">₹{z.pricing.visitor}/hr</td>
+                  <td className="p-2.5 sm:p-3.5"><span className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${status === 'verified' ? 'bg-orange-50 text-orange-700' : 'bg-neutral-100 text-neutral-700'}`}>{status}</span></td>
+                  <td className="p-2.5 sm:p-3.5 text-right"><button onClick={(e) => { e.stopPropagation(); deleteZone(z.id); }} className="p-1.5 text-neutral-600 hover:bg-neutral-100 rounded-lg"><Trash2 className="w-4 h-4" /></button></td>
                 </tr>
               );
             })}

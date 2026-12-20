@@ -60,7 +60,7 @@ export const AdminOverview: React.FC = () => {
         </span>
       </div>
 
-      <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3 sm:gap-4">
         {cards.map(({ label, value, icon: Icon, to }) => (
           <button key={label} onClick={() => navigate(to)} className="text-left bg-white rounded-xl border border-neutral-200 p-4 shadow-sm hover:border-orange-500 transition">
             <div className="flex items-center justify-between">
@@ -106,34 +106,34 @@ export const AdminOverview: React.FC = () => {
 
       {/* Clickable Per-Place Table */}
       <div className="bg-white rounded-xl border border-neutral-200 shadow-sm overflow-x-auto">
-        <div className="p-4 border-b border-neutral-200 flex items-center justify-between">
+        <div className="p-3 sm:p-4 border-b border-neutral-200 flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-sm font-bold text-black">Per-Place Requests, Inquiries &amp; Revenue (Click any row for details)</h2>
           <span className="text-[11px] font-medium text-neutral-500">Showing {zoneMetrics.length} locations</span>
         </div>
-        <table className="w-full text-left text-xs">
+        <table className="w-full min-w-[640px] text-left text-xs">
           <thead className="bg-neutral-50 border-b border-neutral-200 text-neutral-500 font-semibold">
             <tr>
-              <th className="p-3.5">Parking Location</th>
-              <th className="p-3.5">Source</th>
-              <th className="p-3.5">Ward</th>
-              <th className="p-3.5 text-right">Available / Cap</th>
-              <th className="p-3.5 text-right">Requests</th>
-              <th className="p-3.5 text-right">Inquiries</th>
-              <th className="p-3.5 text-right">Bookings</th>
-              <th className="p-3.5 text-right">Revenue</th>
+              <th className="p-2.5 sm:p-3.5">Parking Location</th>
+              <th className="p-2.5 sm:p-3.5">Source</th>
+              <th className="p-2.5 sm:p-3.5">Ward</th>
+              <th className="p-2.5 sm:p-3.5 text-right">Available / Cap</th>
+              <th className="p-2.5 sm:p-3.5 text-right">Requests</th>
+              <th className="p-2.5 sm:p-3.5 text-right">Inquiries</th>
+              <th className="p-2.5 sm:p-3.5 text-right">Bookings</th>
+              <th className="p-2.5 sm:p-3.5 text-right">Revenue</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-neutral-100">
             {zoneMetrics.map(({ zone, requests, inquiries, bookings, revenue }) => (
               <tr key={zone.id} onClick={() => navigate('/admin/zones')} className="hover:bg-orange-50 cursor-pointer transition">
-                <td className="p-3.5 font-semibold text-black">{zone.name}</td>
-                <td className="p-3.5"><span className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${zone.source_type === 'private_shop' ? 'bg-orange-50 text-orange-700' : 'bg-neutral-100 text-neutral-700'}`}>{zone.source_type === 'private_shop' ? 'Private Shop' : 'Govt. NMC'}</span></td>
-                <td className="p-3.5 text-neutral-600">{zone.locality} ({zone.ward})</td>
-                <td className="p-3.5 text-right font-medium text-neutral-700">{zone.available_spaces} / {zone.capacity}</td>
-                <td className="p-3.5 text-right font-semibold text-black">{requests}</td>
-                <td className="p-3.5 text-right font-semibold text-neutral-700">{inquiries}</td>
-                <td className="p-3.5 text-right font-semibold text-orange-600">{bookings}</td>
-                <td className="p-3.5 text-right font-bold text-black">₹{revenue.toLocaleString('en-IN')}</td>
+                <td className="p-2.5 sm:p-3.5 font-semibold text-black">{zone.name}</td>
+                <td className="p-2.5 sm:p-3.5"><span className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${zone.source_type === 'private_shop' ? 'bg-orange-50 text-orange-700' : 'bg-neutral-100 text-neutral-700'}`}>{zone.source_type === 'private_shop' ? 'Private Shop' : 'Govt. NMC'}</span></td>
+                <td className="p-2.5 sm:p-3.5 text-neutral-600">{zone.locality} ({zone.ward})</td>
+                <td className="p-2.5 sm:p-3.5 text-right font-medium text-neutral-700">{zone.available_spaces} / {zone.capacity}</td>
+                <td className="p-2.5 sm:p-3.5 text-right font-semibold text-black">{requests}</td>
+                <td className="p-2.5 sm:p-3.5 text-right font-semibold text-neutral-700">{inquiries}</td>
+                <td className="p-2.5 sm:p-3.5 text-right font-semibold text-orange-600">{bookings}</td>
+                <td className="p-2.5 sm:p-3.5 text-right font-bold text-black">₹{revenue.toLocaleString('en-IN')}</td>
               </tr>
             ))}
           </tbody>
